@@ -1,8 +1,30 @@
 ## Table of contents
 
+- [Registering Commands](#registering-commands)
 - [Creating Command](#creating-command)
 - [Creating Sub Command](#creating-sub-command)
 - [Creating Tab Completions](#creating-tab-completions)
+- [Example Usage](#example-usage)
+
+### Registering commands
+Create an `CommandFramework` object using the constructor then register the commands using `CommandFramework#registerCommands` method, then framework will register all the methods that have `Command` or `Completer` annotations and `CommandArguments` parameter as a command in the class.
+```java
+public class ExampleClass extends JavaPlugin {
+
+    // Don't forget to shade framework in to your project
+    CommandFramework commandFramework;
+
+    @Override
+    public void onEnable() {
+        // Initialize the framework before using
+        commandFramework = new CommandFramework(this);
+
+        // Then this will register all the @Command methods as a command
+        // so there is no necessity to add command to your plugin.yml
+        commandFramework.registerCommands(this);
+    }
+}
+```
 
 ### Creating command
 Before creating commands, you must create a method body, then annotate the `Command` and don't forget to add `CommandArguments` as a parameter to your method. If you don't know what are the attributes thay you can change, take a look at [Commands](https://github.com/Despical/CommandFramework/wiki/Commands) page.
@@ -47,4 +69,48 @@ Before creating a tab completion, create a method body with `List<String>` retur
         // and we've created a tab completion for the target command
         return Arrays.asList("first", "second", "third");
     }
+```
+
+## Example usage
+```java
+public class ExampleClass extends JavaPlugin {
+
+    // Don't forget to shade framework in to your project
+    CommandFramework commandFramework;
+
+    @Override
+    public void onEnable() {
+        // Initialize the framework before using
+        commandFramework = new CommandFramework(this);
+
+        // Then this will register all the @Command methods as a command
+        // so there is no necessity to add command to your plugin.yml
+        commandFramework.registerCommands(this);
+    }
+
+    // Before creating command the method must only have
+    // CommandArguments parameter and also @Command annotation
+    @Command(name = "example",
+            aliases = {"firstAlias", "secondAlias"},
+            permission = "example.permission",
+            description = "Sends an example message to sender",
+            usage = "/example",
+            min = 1,
+            max = 5,
+            cooldown = 10,
+            senderType = Command.SenderType.CONSOLE)
+    public void exampleCommandMethod(CommandArguments arguments) {
+        // CommandArguments class contains basic things related Bukkit commands
+        CommandSender sender = arguments.getSender();
+        // And here it's all done, you've created command with properties above!
+        sender.sendMessage("This is how you can create a example command using framework.");
+    }
+
+    // Aliases don't need to be same with the command above
+    @Completer(name = "example", aliases = {"firstAlias", "secondAlias"})
+    public List<String> exampleCommandCompletion(CommandArguments arguments) {
+        // And you've created a tab completion for the command above
+        return Arrays.asList("first", "second", "third");
+    }
+}
 ```
