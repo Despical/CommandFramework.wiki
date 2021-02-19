@@ -27,7 +27,7 @@ public class ExampleClass extends JavaPlugin {
 ```
 
 ### Creating command
-Before creating commands, you must create a method body, then annotate the `Command` and don't forget to add `CommandArguments` as a parameter to your method. If you don't know what are the attributes thay you can change, take a look at [Commands](https://github.com/Despical/CommandFramework/wiki/Commands) page.
+Before creating commands, you must create a method body, then annotate the `Command` and don't forget to add `CommandArguments` as a parameter to your method. If you don't know what are the attributes that you can change, take a look at [Commands](https://github.com/Despical/CommandFramework/wiki/Commands) page.
 ```java
     // Before creating command the method must only have
     // CommandArguments parameter and also @Command annotation
