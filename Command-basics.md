@@ -38,14 +38,14 @@ dependencies {
 
 ## Basic command parameters
 
-| Parameter  | Return Type  | Description         |
-| :-------   | :---------:  | :---------:         |
-| name       | String       | Name of the command |
-| permission | String       | Permission of the command  |
-| aliases    | String Array | Aliases of the command |
-| desc       | String       | Description of the command |
-| usage      | String       | Usage of the command |
-| min        | Integer      | Minimum length of required<br>arguments |
-| max        | Integer      | Maximum length of required<br>arguments |
-| cooldown   | Integer      | Time between using command<br>again |
-| senderType | SenderType   | Type of sender eg. BOTH, PLAYER<br>CONSOLE |
+| Parameter  | Return Type  | Optional    |   Description                               |
+| :-------   | :---------:  | :---------: | :---------:                                 |
+| name       | String       | FALSE       | Name of the command                        |
+| permission | String       | TRUE        |  Permission of the command                  |
+| aliases    | String Array | TRUE        |  Aliases of the command                     |
+| desc       | String       | TRUE        |  Description of the command                 |
+| usage      | String       | TRUE        |  Usage of the command                       |
+| min        | Integer      | TRUE        |  Minimum length of required<br>arguments    |
+| max        | Integer      | TRUE        |  Maximum length of required<br>arguments    |
+| cooldown   | Integer      | TRUE        |  Time between using command<br>again        |
+| senderType | SenderType   | TRUE        |  Type of sender eg. BOTH, PLAYER<br>CONSOLE |
