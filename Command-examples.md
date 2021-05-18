@@ -12,7 +12,7 @@ Create an `CommandFramework` object using the constructor then register the comm
 public class ExampleClass extends JavaPlugin {
 
     // Don't forget to shade framework in to your project
-    CommandFramework commandFramework;
+    private CommandFramework commandFramework;
 
     @Override
     public void onEnable() {
@@ -31,7 +31,8 @@ Before creating commands, you must create a method body, then annotate the `Comm
 ```java
     // Before creating command the method must only have
     // CommandArguments parameter and also @Command annotation
-    @Command(name = "example",
+    @Command(
+            name = "example",
             aliases = {"firstAlias", "secondAlias"},
             permission = "example.permission",
             description = "Sends an example message to sender",
@@ -39,7 +40,8 @@ Before creating commands, you must create a method body, then annotate the `Comm
             min = 1,
             max = 5,
             cooldown = 10,
-            senderType = Command.SenderType.CONSOLE)
+            senderType = Command.SenderType.CONSOLE
+    )
     public void exampleCommandMethod(CommandArguments arguments) {
         // we've created a command with properties as we stated above
         // and now you can write your code here
@@ -52,7 +54,9 @@ Sub commands are separated by dots. For example if command is "one.two.three" th
 ```java
     // Before creating command the method must only have
     // CommandArguments parameter and also @Command annotation
-    @Command(name = "example.subcommand")
+    @Command(
+            name = "example.subcommand"
+    )
     public void exampleSubCommandMethod(CommandArguments arguments) {
         // we've created a sub command named "example subcommand"
         // and now you can write your code here
@@ -64,7 +68,10 @@ Sub commands are separated by dots. For example if command is "one.two.three" th
 Before creating a tab completion, create a method body with `List<String>` return type or any other implementation of it but List is recommended and do not use the raw type. Then annotate the `Completer` and don't forget to add `CommandArguments` as a parameter to your method. Tab completions also support sub commands as the normal commands too. For example command's name can be `"command.subcommand"` and command will be `"command subcommand <completions>"`
 ```java
     // Aliases don't need to be same as the target command's
-    @Completer(name = "example", aliases = {"firstAlias", "secondAlias"})
+    @Completer(
+               name = "example",
+               aliases = {"firstAlias", "secondAlias"}
+    )
     public List<String> exampleCommandCompletion(CommandArguments arguments) {
         // and we've created a tab completion for the target command
         return Arrays.asList("first", "second", "third");
@@ -76,7 +83,7 @@ Before creating a tab completion, create a method body with `List<String>` retur
 public class ExampleClass extends JavaPlugin {
 
     // Don't forget to shade framework in to your project
-    CommandFramework commandFramework;
+    private CommandFramework commandFramework;
 
     @Override
     public void onEnable() {
@@ -90,7 +97,8 @@ public class ExampleClass extends JavaPlugin {
 
     // Before creating command the method must only have
     // CommandArguments parameter and also @Command annotation
-    @Command(name = "example",
+    @Command(
+            name = "example",
             aliases = {"firstAlias", "secondAlias"},
             permission = "example.permission",
             description = "Sends an example message to sender",
@@ -98,7 +106,8 @@ public class ExampleClass extends JavaPlugin {
             min = 1,
             max = 5,
             cooldown = 10,
-            senderType = Command.SenderType.CONSOLE)
+            senderType = Command.SenderType.CONSOLE
+    )
     public void exampleCommandMethod(CommandArguments arguments) {
         // CommandArguments class contains basic things related Bukkit commands
         CommandSender sender = arguments.getSender();
