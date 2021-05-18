@@ -5,18 +5,20 @@
 
 ### Command argument basics
 
-`CommandArgument` is an utility class for Command Framework and includes the basic parameters related Bukkit commands. Don't forget to add this parameter to your method because if you don't add it then the system will state it as normal Java method and not going to register it as a command and also not going to send any warn message so be careful.
+`CommandArgument` is an utility class for Command Framework and includes the basic parameters related Bukkit commands and bunch of useful methods to improve your code. Don't forget to add this parameter to your method because if you don't add it then the system will state it as normal Java method and not going to register it as a command and also not going to send any warn message so be careful.
 
 ### Getting command arguments
 ```java
     // We have created a basic command named "example"
-    @Command(name = "example")
+    @Command(
+            name = "example"
+    )
     public void exampleCommandMethod(CommandArguments arguments) {
         // To get command sender use CommandArguments#getSender method
         CommandSender sender = arguments.getSender();
 
         // To check who is the sender
-        if (sender instanceof Player) {
+        if (arguments.isSenderPlayer()) {
             // now sender is player
         } else {
             // and now sender is console
@@ -33,5 +35,10 @@
         // and don't forget these arguments is not all the parts of default arguments
         // because they'll be splitted after sub-command parts
         String[] args = arguments.getArguments();
+       
+       // To get specific argument without receiving argument array
+       // There is no exception during this operation but also don't forget
+       // that method can be null if index is out of bounds.
+       String firstArgument = arguments.getArgument(0);
     }
 ```
