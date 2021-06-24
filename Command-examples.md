@@ -3,6 +3,7 @@
 - [Registering Commands](#registering-commands)
 - [Creating Command](#creating-command)
 - [Creating Sub Command](#creating-sub-command)
+- [Creating Any Match Consumer](#creating-any-match-consumer)
 - [Creating Tab Completions](#creating-tab-completions)
 - [Example Usage](#example-usage)
 
@@ -77,6 +78,23 @@ Before creating a tab completion, create a method body with `List<String>` retur
         return Arrays.asList("first", "second", "third");
     }
 ```
+
+## Creating Any Match Consumer
+This consumer will be executed if framework can not find any command. So, consumer can be used as to send command matches to sender.
+```java
+        commandFramework.setAnyMatch(arguments -> {
+            if (arguments.isArgumentsEmpty()) return;
+
+            String label = arguments.getLabel(), arg = arguments.getArgument(0);
+            
+            // StringMatcher is an external class from Despical's Commons library which is not in this framework
+            ListStringMatcher.Match> matches = StringMatcher.match(arg, commandFramework.getCommands().stream().map(cmd -> cmd.name().replace(label + ".", "")).collect(Collectors.toList()));
+
+            if (!matches.isEmpty()) {
+                arguments.sendMessage("Did you mean %command%?").replace("%command%", label + " " + matches.get(0).getMatch());
+            }
+        });
+````
 
 ## Example usage
 ```java
