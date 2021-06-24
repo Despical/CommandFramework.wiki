@@ -40,5 +40,21 @@
        // There is no exception during this operation but also don't forget
        // that method can be null if index is out of bounds.
        String firstArgument = arguments.getArgument(0);
+
+       // To get arguments array is empty or not without receiving array.
+       boolean isArgsEmpty = arguments.isArgumentsEmpty();
+
+       // To send message to command sender without receivingits object
+       arguments.sendMessage("Hey there!");
+ 
+       // To check if command sender has permission without receiving sender object
+       if (arguments.hasPermission("command.framework") {
+           // sender has the given permission
+       }
+           // sender has not the given permission
+       }
+
+       // To get arguments length without receiving string array
+       int argumentsLength = arguments.getArgumentsLength();
     }
 ```
