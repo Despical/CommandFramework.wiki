@@ -3,11 +3,11 @@
 - [Registering Commands](#registering-commands)
 - [Creating Command](#creating-command)
 - [Creating Sub Command](#creating-sub-command)
-- [Creating Any Match Consumer](#creating-any-match-consumer)
 - [Creating Tab Completions](#creating-tab-completions)
+- [Creating Any Match Consumer](#creating-any-match-consumer)
 - [Example Usage](#example-usage)
 
-### Registering commands
+### Registering Commands
 Create an `CommandFramework` object using the constructor then register the commands using `CommandFramework#registerCommands` method, then framework will register all the methods that have `Command` or `Completer` annotations and `CommandArguments` parameter as a command in the class.
 ```java
 public class ExampleClass extends JavaPlugin {
@@ -27,7 +27,7 @@ public class ExampleClass extends JavaPlugin {
 }
 ```
 
-### Creating command
+### Creating Command
 Before creating commands, you must create a method body, then annotate the `Command` and don't forget to add `CommandArguments` as a parameter to your method. If you don't know what are the attributes that you can change, take a look at [Commands](https://github.com/Despical/CommandFramework/wiki/Commands) page.
 ```java
     // Before creating command the method must only have
@@ -50,7 +50,7 @@ Before creating commands, you must create a method body, then annotate the `Comm
 }
 ```
 
-### Creating sub command
+### Creating Sub Command
 Sub commands are separated by dots. For example if command is "one.two.three" then `"one"` will be the first part of the command, `"two"` is the second and `"three"` is the third. So the command will be `"one two three <other arguments if there are>"` and the command arguments will be splitted after sub commands like if the command is `"one two three four five"` then the command arguments will be `[four, five]`.
 ```java
     // Before creating command the method must only have
@@ -65,7 +65,7 @@ Sub commands are separated by dots. For example if command is "one.two.three" th
 }
 ```
 
-### Creating tab completions
+### Creating Tab Completions
 Before creating a tab completion, create a method body with `List<String>` return type or any other implementation of it but List is recommended and do not use the raw type. Then annotate the `Completer` and don't forget to add `CommandArguments` as a parameter to your method. Tab completions also support sub commands as the normal commands too. For example command's name can be `"command.subcommand"` and command will be `"command subcommand <completions>"`
 ```java
     // Aliases don't need to be same as the target command's
@@ -96,7 +96,7 @@ This consumer will be executed if framework can not find any command. So, consum
         });
 ````
 
-## Example usage
+## Example Usage
 ```java
 public class ExampleClass extends JavaPlugin {
 
