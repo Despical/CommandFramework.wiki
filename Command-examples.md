@@ -79,7 +79,7 @@ Before creating a tab completion, create a method body with `List<String>` retur
     }
 ```
 
-## Creating Any Match Consumer
+### Creating Any Match Consumer
 This consumer will be executed if framework can not find any command. So, consumer can be used as to send command matches to sender.
 ```java
         commandFramework.setAnyMatch(arguments -> {
@@ -96,7 +96,7 @@ This consumer will be executed if framework can not find any command. So, consum
         });
 ````
 
-## Example Usage
+### Example Usage
 ```java
 public class ExampleClass extends JavaPlugin {
 
