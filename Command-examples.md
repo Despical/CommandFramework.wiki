@@ -5,6 +5,7 @@
 - [Creating Sub Command](#creating-sub-command)
 - [Creating Tab Completions](#creating-tab-completions)
 - [Creating Any Match Consumer](#creating-any-match-consumer)
+- [Creating commands with @NoCommandArguments](#creating-commands-with-nocommandarguments-annotation)
 - [Example Usage](#example-usage)
 
 ### Registering Commands
@@ -41,11 +42,15 @@ Before creating commands, you must create a method body, then annotate the `Comm
             min = 1,
             max = 5,
             cooldown = 10,
+            onlyOp = false, // this option will ignore permission if it is set
+            // be careful if you are using non-thread safe operations
+            // and if you want to enable option below
+            async = false,
             senderType = Command.SenderType.CONSOLE
     )
-    public void exampleCommandMethod(CommandArguments arguments) {
-        // we've created a command with properties as we stated above
-        // and now you can write your code here
+    public void exampleCommand(CommandArguments arguments) {
+        // And here it's all done, you've created command with properties above!
+        arguments.sendMessage("This is how you can create a example command using framework.");
     }
 }
 ```
@@ -82,8 +87,8 @@ Before creating a tab completion, create a method body with `List<String>` retur
 ### Creating Any Match Consumer
 This consumer will be executed if framework can not find any command. So, consumer can be used as to send command matches to sender.
 ```java
-        commandFramework.setAnyMatch(arguments -> {
-            if (arguments.isArgumentsEmpty()) return;
+        commandFramework.setMatchFunction(arguments -> {
+            if (arguments.isArgumentsEmpty()) return false;
 
             String label = arguments.getLabel(), arg = arguments.getArgument(0);
             
@@ -92,9 +97,25 @@ This consumer will be executed if framework can not find any command. So, consum
 
             if (!matches.isEmpty()) {
                 arguments.sendMessage("Did you mean %command%?".replace("%command%", label + " " + matches.get(0).getMatch()));
+                return true;
             }
+
+            return false;
         });
 ````
+
+### Creating commands with @NoCommandArguments annotation
+```java
+    // Use @NoCommandArguments annotation to create commands without passing parameters.
+    // This annotation is highly aimed for debugging and testing purposes.
+    @Command(
+            name = "nocommandargs"
+    )
+    @NoCommandArguments
+    public void noCommandArgsTest() {
+        Logger.getLogger(this.getClass().getSimpleName()).info("This command is annotated with @NoCommandArguments to run without required parameters.");
+    }
+```
 
 ### Example Usage
 ```java
@@ -124,17 +145,23 @@ public class ExampleClass extends JavaPlugin {
             min = 1,
             max = 5,
             cooldown = 10,
+            onlyOp = false, // this option will ignore permission if it is set
+            // be careful if you are using non-thread safe operations
+            // and if you want to enable option below
+            async = false,
             senderType = Command.SenderType.CONSOLE
     )
-    public void exampleCommandMethod(CommandArguments arguments) {
+    public void exampleCommand(CommandArguments arguments) {
         // CommandArguments class contains basic things related Bukkit commands
-        CommandSender sender = arguments.getSender();
         // And here it's all done, you've created command with properties above!
-        sender.sendMessage("This is how you can create a example command using framework.");
+        arguments.sendMessage("This is how you can create a example command using framework.");
     }
 
     // Aliases don't need to be same with the command above
-    @Completer(name = "example", aliases = {"firstAlias", "secondAlias"})
+    @Completer(
+              name = "example",
+              aliases = {"firstAlias", "secondAlias"}
+    )
     public List<String> exampleCommandCompletion(CommandArguments arguments) {
         // And you've created a tab completion for the command above
         return Arrays.asList("first", "second", "third");
