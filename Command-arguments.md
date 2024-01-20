@@ -5,7 +5,7 @@
 
 ### Command argument basics
 
-`CommandArgument` is an utility class for Command Framework and includes the basic parameters related Bukkit commands and bunch of useful methods to improve your code. Don't forget to add this parameter to your method because if you don't add it then the system will state it as normal Java method and not going to register it as a command and also not going to send any warn message so be careful.
+`CommandArguments` is an utility class for Command Framework and includes the basic parameters related Bukkit commands and bunch of useful methods to improve your code. Don't forget to add this parameter to your method because if you don't add it then the system will state it as normal Java method and not going to register it as a command and also not going to send any warn message so be careful.
 
 ### Getting command arguments
 ```java
