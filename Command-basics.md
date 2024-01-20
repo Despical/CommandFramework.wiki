@@ -19,7 +19,7 @@ To add this project as a dependency to your project, add the following to your p
 <dependency>
     <groupId>com.github.Despical</groupId>
     <artifactId>CommandFramework</artifactId>
-    <version>1.0.8</version>
+    <version>1.2.8</version>
     <scope>compile</scope>
 </dependency>
 ```
@@ -32,20 +32,23 @@ repositories {
 ```
 ```
 dependencies {
-    compileOnly group: "com.github.Despical", name: "CommandFramework", version: "1.0.8";
+    compileOnly group: "com.github.Despical", name: "CommandFramework", version: "1.2.8";
 }
 ```
 
 ## Basic command parameters
 
-| Parameter  | Return Type  | Optional    |   Description                               |
-| :-------   | :---------:  | :---------: | :---------:                                 |
-| name       | String       | FALSE       | Name of the command                        |
-| permission | String       | TRUE        |  Permission of the command                  |
-| aliases    | String Array | TRUE        |  Aliases of the command                     |
-| desc       | String       | TRUE        |  Description of the command                 |
-| usage      | String       | TRUE        |  Usage of the command                       |
-| min        | Integer      | TRUE        |  Minimum length of required<br>arguments    |
-| max        | Integer      | TRUE        |  Maximum length of required<br>arguments    |
-| cooldown   | Integer      | TRUE        |  Time between using command<br>again        |
-| senderType | SenderType   | TRUE        |  Type of sender eg. BOTH, PLAYER<br>CONSOLE |
+| Parameter         | Return Type  | Optional    |   Description                                 |
+| :-------:         | :---------:  | :---------: |  :---------:                                  |
+| name              | String       | FALSE       |  Name of the command                          |
+| permission        | String       | TRUE        |  Permission of the command                    |
+| aliases           | String Array | TRUE        |  Aliases of the command                       |
+| desc              | String       | TRUE        |  Description of the command                   |
+| usage             | String       | TRUE        |  Usage of the command                         |
+| min               | Integer      | TRUE        |  Minimum length of required<br>arguments      |
+| max               | Integer      | TRUE        |  Maximum length of required<br>arguments      |
+| cooldown          | Integer      | TRUE        |  Time between using command<br>again          |
+| allowInfiniteArgs | Boolean      | TRUE        |  Allows command to take infinite<br>arguments |
+| onlyOp            | Boolean      | TRUE        |  Only op-ed players can run<br>this command   |
+| async             | Boolean      | TRUE        |  Runs the command in a new thread             |
+| senderType        | SenderType   | TRUE        |  Type of sender eg. BOTH, PLAYER<br>CONSOLE   |
