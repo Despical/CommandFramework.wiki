@@ -146,6 +146,7 @@ public class ExampleClass extends JavaPlugin {
         // CommandArguments parameter can be added to anywhere in method as a parameter.
         arguments.sendMessage("First parameter is " + firstParameter);
     }
+}
 ```
 
 ### Example Usage
