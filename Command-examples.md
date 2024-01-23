@@ -6,6 +6,7 @@
 - [Creating Tab Completions](#creating-tab-completions)
 - [Creating Any Match Consumer](#creating-any-match-consumer)
 - [Creating commands with @NoCommandArguments](#creating-commands-with-nocommandarguments-annotation)
+- [Creating commands with custom parameters](#creating-commands-with-custom-parameters)
 - [Example Usage](#example-usage)
 
 ### Registering Commands
@@ -114,6 +115,36 @@ This consumer will be executed if framework can not find any command. So, consum
     @NoCommandArguments
     public void noCommandArgsTest() {
         Logger.getLogger(this.getClass().getSimpleName()).info("This command is annotated with @NoCommandArguments to run without required parameters.");
+    }
+```
+### Creating commands with custom parameters
+```java
+public class ExampleClass extends JavaPlugin {
+
+    // Don't forget to shade framework in to your project
+    private CommandFramework commandFramework;
+
+    @Override
+    public void onEnable() {
+        // Initialize the framework before using
+        commandFramework = new CommandFramework(this);
+        // Adding custom parameters
+        // Now all String type objects will return first argument.
+        commandFramework.addCustomParameter(String.class, arguments -> arguments.getArgument(0));
+        // Then this will register all the @Command methods as a command
+        // so there is no necessity to add command to your plugin.yml
+        commandFramework.registerCommands(this);
+    }
+
+    @Command(
+            name = "customargs",
+            min = 1
+    )
+    // Do not forget to annotate with @CustomParameters; otherwise, the method won't be registered.
+    @CustomParameters
+    public void customParamCommand(String firstParameter, CommandArguments arguments) {
+        // CommandArguments parameter can be added to anywhere in method as a parameter.
+        arguments.sendMessage("First parameter is " + firstParameter);
     }
 ```
 
