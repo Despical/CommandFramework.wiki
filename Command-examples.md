@@ -7,6 +7,7 @@
 - [Creating Any Match Consumer](#creating-any-match-consumer)
 - [Creating commands with @NoCommandArguments](#creating-commands-with-nocommandarguments-annotation)
 - [Creating commands with custom parameters](#creating-commands-with-custom-parameters)
+- [Creating commands with cooldowns](#creating-commands-with-cooldowns)
 - [Example Usage](#example-usage)
 
 ### Registering Commands
@@ -42,7 +43,6 @@ Before creating commands, you must create a method body, then annotate the `Comm
             usage = "/example",
             min = 1,
             max = 5,
-            cooldown = 10,
             onlyOp = false, // this option will ignore permission if it is set
             // be careful if you are using non-thread safe operations
             // and if you want to enable option below
@@ -149,6 +149,36 @@ public class ExampleClass extends JavaPlugin {
 }
 ```
 
+### Creating commands with cooldowns
+```java
+public class ExampleClass extends JavaPlugin {
+
+    // Don't forget to shade framework in to your project
+    private CommandFramework commandFramework;
+
+    @Override
+    public void onEnable() {
+        // Initialize the framework before using
+        commandFramework = new CommandFramework(this);
+        // Then this will register all the @Command methods as a command
+        // so there is no necessity to add command to your plugin.yml
+        commandFramework.registerCommands(this);
+    }
+	@Command(
+		name = "test"
+	)
+	@Cooldown(
+		cooldown = 10,
+		timeUnit = TimeUnit.SECONDS, // default is seconds
+		bypassPerm = "cooldown.bypass",
+		overrideConsole = true
+	)
+	public void testCommand(CommandArguments arguments) {
+		arguments.sendMessage("Test message.");
+	}
+}
+```
+
 ### Example Usage
 ```java
 public class ExampleClass extends JavaPlugin {
@@ -176,7 +206,6 @@ public class ExampleClass extends JavaPlugin {
             usage = "/example",
             min = 1,
             max = 5,
-            cooldown = 10,
             onlyOp = false, // this option will ignore permission if it is set
             // be careful if you are using non-thread safe operations
             // and if you want to enable option below
