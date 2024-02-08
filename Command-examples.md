@@ -5,9 +5,9 @@
 - [Creating Sub Command](#creating-sub-command)
 - [Creating Tab Completions](#creating-tab-completions)
 - [Creating Any Match Consumer](#creating-any-match-consumer)
-- [Creating commands with @NoCommandArguments](#creating-commands-with-nocommandarguments-annotation)
-- [Creating commands with custom parameters](#creating-commands-with-custom-parameters)
-- [Creating commands with cooldowns](#creating-commands-with-cooldowns)
+- [Creating commands Without Arguments](#creating-commands-without-arguments)
+- [Creating Commands With Custom Parameters](#creating-commands-with-custom-parameters)
+- [Creating Commands with Cooldowns](#creating-commands-with-cooldowns)
 - [Example Usage](#example-usage)
 
 ### Registering Commands
@@ -105,14 +105,11 @@ This consumer will be executed if framework can not find any command. So, consum
         });
 ````
 
-### Creating commands with @NoCommandArguments annotation
+### Creating Commands Without Arguments
 ```java
-    // Use @NoCommandArguments annotation to create commands without passing parameters.
-    // This annotation is highly aimed for debugging and testing purposes.
     @Command(
             name = "nocommandargs"
     )
-    @NoCommandArguments
     public void noCommandArgsTest() {
         Logger.getLogger(this.getClass().getSimpleName()).info("This command is annotated with @NoCommandArguments to run without required parameters.");
     }
@@ -140,16 +137,13 @@ public class ExampleClass extends JavaPlugin {
             name = "customargs",
             min = 1
     )
-    // Do not forget to annotate with @CustomParameters; otherwise, the method won't be registered.
-    @CustomParameters
     public void customParamCommand(String firstParameter, CommandArguments arguments) {
-        // CommandArguments parameter can be added to anywhere in method as a parameter.
         arguments.sendMessage("First parameter is " + firstParameter);
     }
 }
 ```
 
-### Creating commands with cooldowns
+### Creating Commands With Cooldowns
 ```java
 public class ExampleClass extends JavaPlugin {
 
