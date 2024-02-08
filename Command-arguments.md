@@ -1,13 +1,14 @@
 ## Table of contents
 
 - [Command Argument Basics](#command-argument-basics)
-- [Getting Command Arguments](#getting-command-arguments)
+- [Basic Methods](#basic-methods)
+- [Useful Utility Methods](#useful-methods)
 
 ### Command argument basics
 
 `CommandArguments` is an utility class for Command Framework and includes the basic parameters related Bukkit commands and bunch of useful methods to improve your code.
 
-### Getting command arguments
+### Basic Methods
 ```java
     // We have created a basic command named "example"
     @Command(
@@ -57,4 +58,30 @@
        // To get arguments length without receiving string array
        int argumentsLength = arguments.getLength();
     }
+```
+
+### Useful Methods
+```java
+    // We have created a basic command named "example"
+    @Command(
+            name = "example"
+    )
+    public void exampleCommandMethod(CommandArguments arguments) {
+       // Gets player from the given name, in Optional type
+       Optional<Player> playerFromName = arguments.getPlayer("Despical");
+       playerFromName.ifPresent(player -> player.sendMessage("Hello World!"));
+
+       // Gets player from the given argument index, in this case first argument
+       Optional<Player> playerFromArgs = arguments.getPlayer(0);
+       playerFromArgs .ifPresent(player -> player.sendMessage("Hello World!"));
+
+      // Assume that our arguments array is = ["example", "array", "with", "multiple", "arguments"]
+      
+      String concatenatedArgs = arguments.concatenateArguments();
+      // concatenatedArgs will be equals to = "example array with multiple arguments"
+
+      // from index is inclusive, to index is exclusive
+      String concatenatedArgs = arguments.concatenateRangeOf(1, 4);
+      // concatenatedArgs will be equals to = "array with multiple arguments"
+}
 ```
