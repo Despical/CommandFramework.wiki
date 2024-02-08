@@ -111,7 +111,7 @@ This consumer will be executed if framework can not find any command. So, consum
             name = "nocommandargs"
     )
     public void noCommandArgsTest() {
-        Logger.getLogger(this.getClass().getSimpleName()).info("This command is annotated with @NoCommandArguments to run without required parameters.");
+        Logger.getLogger(this.getClass().getSimpleName()).info("This command is running without any parameters.");
     }
 ```
 ### Creating commands with custom parameters
