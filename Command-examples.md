@@ -114,7 +114,7 @@ This consumer will be executed if framework can not find any command. So, consum
         Logger.getLogger(this.getClass().getSimpleName()).info("This command is running without any parameters.");
     }
 ```
-### Creating commands with custom parameters
+### Creating Commands With Custom Parameters
 ```java
 public class ExampleClass extends JavaPlugin {
 
