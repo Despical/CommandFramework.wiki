@@ -19,7 +19,7 @@ To add this project as a dependency to your project, add the following to your p
 <dependency>
     <groupId>com.github.Despical</groupId>
     <artifactId>CommandFramework</artifactId>
-    <version>1.2.9</version>
+    <version>1.3.9</version>
     <scope>compile</scope>
 </dependency>
 ```
@@ -32,7 +32,7 @@ repositories {
 ```
 ```
 dependencies {
-    compileOnly group: "com.github.Despical", name: "CommandFramework", version: "1.2.9";
+    compileOnly group: "com.github.Despical", name: "CommandFramework", version: "1.3.9";
 }
 ```
 
@@ -47,7 +47,6 @@ dependencies {
 | usage             | String       | TRUE        |  Usage of the command                         |
 | min               | Integer      | TRUE        |  Minimum length of required<br>arguments      |
 | max               | Integer      | TRUE        |  Maximum length of required<br>arguments      |
-| cooldown          | Integer      | TRUE        |  Time between using command<br>again          |
 | allowInfiniteArgs | Boolean      | TRUE        |  Allows command to take infinite<br>arguments |
 | onlyOp            | Boolean      | TRUE        |  Only op-ed players can run<br>this command   |
 | async             | Boolean      | TRUE        |  Runs the command in a new thread             |
