@@ -47,7 +47,6 @@ dependencies {
 | usage             | String       | TRUE        |  Usage of the command                         |
 | min               | Integer      | TRUE        |  Minimum length of required<br>arguments      |
 | max               | Integer      | TRUE        |  Maximum length of required<br>arguments      |
-| allowInfiniteArgs | Boolean      | TRUE        |  Allows command to take infinite<br>arguments |
 | onlyOp            | Boolean      | TRUE        |  Only op-ed players can run<br>this command   |
 | async             | Boolean      | TRUE        |  Runs the command in a new thread             |
 | senderType        | SenderType   | TRUE        |  Type of sender eg. BOTH, PLAYER<br>CONSOLE   |
