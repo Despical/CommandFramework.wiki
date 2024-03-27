@@ -25,12 +25,12 @@ To add this project as a dependency to your project, add the following to your p
 ```
 
 ### Gradle dependency
-```
+```gradle
 repositories {
     maven { url 'https://jitpack.io' }
 }
 ```
-```
+```gradle
 dependencies {
     implementation 'com.github.Despical:CommandFramework:1.4.4';
 }
