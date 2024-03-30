@@ -51,7 +51,7 @@
        // To check if command sender has permission without receiving sender object
        if (arguments.hasPermission("command.framework") {
            // sender has the given permission
-       }
+       } else {
            // sender has not the given permission
        }
 
