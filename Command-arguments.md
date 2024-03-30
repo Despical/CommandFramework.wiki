@@ -83,5 +83,20 @@
       // from index is inclusive, to index is exclusive
       String concatenatedArgs = arguments.concatenateRangeOf(1, 4);
       // concatenatedArgs will be equals to = "array with multiple arguments"
+
+      // Checks if the first argument is numeric or not.
+      // Does not checks for bounds so should be careful about the overflowing.
+      // This method will return false for non-positive or floating decimals.
+      boolean isNumeric = arguments.isNumeric(0); // Method takes string values as well other than argument indexes.
+
+      // This method checks if the first argument is an integer or not,
+      // checks for bounds so it can throw exception if the integer limit is exceed in both positive or negative ways.
+      // And will return false if the given argument is a floating point.
+      boolean isInteger = arguments.isInteger(0); // Method takes string values as well other than argument indexes.
+
+      // This method checks if the first argument is a floating decimal or not,
+      // checks for bounds so it can throw exception if the double limit is exceed in both positive or negative ways.
+      // And will return true if the given argument is an integer.
+      boolean isFloatingDecimal = arguments.isFloatingDecimal(0); // Method takes string values as well other than argument indexes.
 }
 ```
