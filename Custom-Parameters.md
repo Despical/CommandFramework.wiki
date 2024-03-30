@@ -1,12 +1,12 @@
 ## Table of contents
 
-- [Custom Parameters](#custom-parameters)
+- [Custom Parameters without Annotations](#custom-parameters-without-param-or-default)
 - [Custom Parameters using @Param](#custom-parameters-using-param-annotation)
 - [Custom Parameters using @Param and @Default](#custom-parameters-using-param-and-default-annotations)
 - [Custom Parameters for Non-Primitive Classes](#custom-parameters-using-param-and-default-annotations-for-non-primitive-classes)
 
 
-### Custom Parameters
+### Custom Parameters without @Param or @Default
 Same type of the objects registered as a custom parameters by only the simple name of classes will result as the same outputs.
 ```java
 public class ExampleClass extends JavaPlugin {
