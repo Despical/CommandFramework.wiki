@@ -106,7 +106,7 @@ public class ExampleClass extends JavaPlugin {
         commandFramework = new CommandFramework(this);
         // Adding custom parameters
         // Now all String type objects will return first argument.
-        commandFramework.addCustomParameter(String.class, arguments -> arguments.getArgument(0));
+        commandFramework.addCustomParameter("String", arguments -> arguments.getArgument(0));
         // Then this will register all the @Command methods as a command
         // so there is no necessity to add command to your plugin.yml
         commandFramework.registerCommands(this);
