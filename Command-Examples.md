@@ -5,7 +5,6 @@
 - [Creating Sub Command](#creating-sub-command)
 - [Creating Tab Completions](#creating-tab-completions)
 - [Creating commands Without Arguments](#creating-commands-without-arguments)
-- [Creating Commands With Custom Parameters](#creating-commands-with-custom-parameters)
 - [Creating Commands with Cooldowns](#creating-commands-with-cooldowns)
 - [Example Usage](#example-usage)
 
@@ -92,34 +91,6 @@ Before creating a tab completion, create a method body with `List<String>` retur
     public void noCommandArgsTest() {
         Logger.getLogger(this.getClass().getSimpleName()).info("This command is running without any parameters.");
     }
-```
-### Creating Commands With Custom Parameters
-```java
-public class ExampleClass extends JavaPlugin {
-
-    // Don't forget to shade framework in to your project
-    private CommandFramework commandFramework;
-
-    @Override
-    public void onEnable() {
-        // Initialize the framework before using
-        commandFramework = new CommandFramework(this);
-        // Adding custom parameters
-        // Now all String type objects will return first argument.
-        commandFramework.addCustomParameter("String", arguments -> arguments.getArgument(0));
-        // Then this will register all the @Command methods as a command
-        // so there is no necessity to add command to your plugin.yml
-        commandFramework.registerCommands(this);
-    }
-
-    @Command(
-            name = "customargs",
-            min = 1
-    )
-    public void customParamCommand(String firstParameter, CommandArguments arguments) {
-        arguments.sendMessage("First parameter is " + firstParameter);
-    }
-}
 ```
 
 ### Creating Commands With Cooldowns
