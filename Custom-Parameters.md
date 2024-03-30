@@ -2,7 +2,7 @@
 
 - [Custom Parameters](#custom-parameters)
 - [Custom Parameters using @Param](#custom-parameters-using-param-annotation)
-- [Custom Parameters using @Param and @Default](#custom-parameters-using-param-and-default)
+- [Custom Parameters using @Param and @Default](#custom-parameters-using-param-and-default-annotations)
 - [Custom Parameters for Non-Primitive Classes](#custom-parameters-using-param-and-default-annotations-for-non-primitive-classes)
 
 
