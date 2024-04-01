@@ -6,7 +6,7 @@
   * [Examples](https://github.com/Despical/CommandFramework/wiki/Command-examples)
   * [Resource Page](https://www.spigotmc.org/resources/command-framework-1-7-1-20-4.89933/)
 ## Support
-  * [Issue Tracker](https://github.com/Despical/KOTLPremium/issues)
+  * [Issue Tracker](https://github.com/Despical/CommandFramework/issues/new/choose)
   * [Spigot Discussion](https://www.spigotmc.org/threads/command-framework-1-7-1-20-4.494383/)
 ## Documents
   * [Java Docs](https://javadoc.jitpack.io/com/github/Despical/CommandFramework/latest/javadoc/)
