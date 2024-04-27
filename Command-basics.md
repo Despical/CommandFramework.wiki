@@ -19,8 +19,7 @@ To add this project as a dependency to your project, add the following to your p
 <dependency>
     <groupId>com.github.Despical</groupId>
     <artifactId>CommandFramework</artifactId>
-    <version>1.4.5</version>
-    <scope>compile</scope>
+    <version>1.4.6</version>
 </dependency>
 ```
 
@@ -32,7 +31,7 @@ repositories {
 ```
 ```gradle
 dependencies {
-    implementation 'com.github.Despical:CommandFramework:1.4.5';
+    implementation 'com.github.Despical:CommandFramework:1.4.6';
 }
 ```
 
