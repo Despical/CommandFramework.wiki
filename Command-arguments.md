@@ -57,7 +57,13 @@
 
        // To get arguments length without receiving string array
        int argumentsLength = arguments.getLength();
-    }
+
+       // Gets the first argument, can be null.
+       String nullableArgument = arguments.getArgument(0);
+
+       // Gets the first argument, returns the default value in case index is out of bounds
+       String notNullArgument = arguments.getArgument(0, "default value");    
+}
 ```
 
 ### Useful Methods
