@@ -11,3 +11,5 @@
   * [Spigot Discussion](https://www.spigotmc.org/threads/command-framework-1-7-1-20-4.494383/)
 ## Documents
   * [Java Docs](https://javadoc.jitpack.io/com/github/Despical/CommandFramework/latest/javadoc/)
+## FAQ
+  * [Relocate Command Framework](https://github.com/Despical/CommandFramework/wiki/How-to-relocate%3F)
