@@ -1,29 +1,32 @@
-## Table of contents
+## Table of Contents
 
-- [Before Using Command Framework](#before-using-command-framework)
-- [Basic Command Parameters](#basic-parameters)
+- [Getting Started with Command Framework](#getting-started-with-command-framework)
+- [Adding Command Framework as a Dependency](#adding-command-framework-as-a-dependency)
+- [Basic Command Parameters](#basic-command-parameters)
 
-## Before Using Command Framework
-The project isn't in the Central Repository yet, so specifying a repository is needed.<br>
-To add this project as a dependency to your project, add the following to your pom.xml:
+## Getting Started with Command Framework
+The project isn't in the Central Repository yet, so you'll need to specify a repository.<br>
+To add this project as a dependency, include the following in your `pom.xml`:
 
-### Maven dependency
+### Adding Command Framework as a Dependency
+
+#### Maven Dependency
 
 ```xml
 <repository>
     <id>jitpack.io</id>
     <url>https://jitpack.io</url>
 </repository>
-```
+
 ```xml
 <dependency>
     <groupId>com.github.Despical</groupId>
     <artifactId>CommandFramework</artifactId>
-    <version>1.4.6</version>
+    <version>1.5.1</version>
 </dependency>
 ```
 
-### Gradle dependency
+#### Gradle dependency
 ```gradle
 repositories {
     maven { url 'https://jitpack.io' }
@@ -31,21 +34,23 @@ repositories {
 ```
 ```gradle
 dependencies {
-    implementation 'com.github.Despical:CommandFramework:1.4.6';
+    implementation 'com.github.Despical:CommandFramework:1.5.1';
 }
 ```
 
-## Basic command parameters
+## Basic Command Parameters
+This section outlines the essential parameters you can use to define commands within the Command Framework<br>
+Each parameter allows for customization of command behavior and usage.
 
 | Parameter         | Return Type  | Optional    |   Description                                 |
-| :-------:         | :---------:  | :---------: |  :---------:                                  |
+| :-------:         | :---------:  | :---------: |  :-----------------------------------------   |
 | name              | String       | FALSE       |  Name of the command                          |
-| permission        | String       | TRUE        |  Permission of the command                    |
-| aliases           | String Array | TRUE        |  Aliases of the command                       |
-| desc              | String       | TRUE        |  Description of the command                   |
-| usage             | String       | TRUE        |  Usage of the command                         |
-| min               | Integer      | TRUE        |  Minimum length of required<br>arguments      |
-| max               | Integer      | TRUE        |  Maximum length of required<br>arguments      |
-| onlyOp            | Boolean      | TRUE        |  Only op-ed players can run<br>this command   |
-| async             | Boolean      | TRUE        |  Runs the command in a new thread             |
-| senderType        | SenderType   | TRUE        |  Type of sender eg. BOTH, PLAYER<br>CONSOLE   |
+| permission        | String       | TRUE        |  Permission required to execute the command   |
+| aliases           | String Array | TRUE        |  Alternative names for the command            |
+| desc              | String       | TRUE        |  Brief description of the command                   |
+| usage             | String       | TRUE        |  How to usage the command                         |
+| min               | Integer      | TRUE        |  Minimum number of required arguments      |
+| max               | Integer      | TRUE        |  Maximum number of required arguments      |
+| onlyOp            | Boolean      | TRUE        |  Whether only operator (op-ed) players can run<br> this command   |
+| async             | Boolean      | TRUE        |  If true, executes the command in a new thread, preventing main thread blockage. Ideal for time-consuming tasks. |
+| senderType        | SenderType   | TRUE        |  Type of sender (e.g., BOTH, PLAYER, CONSOLE)   |
