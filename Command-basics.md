@@ -17,7 +17,7 @@ To add this project as a dependency, include the following in your `pom.xml`:
     <id>jitpack.io</id>
     <url>https://jitpack.io</url>
 </repository>
-
+```
 ```xml
 <dependency>
     <groupId>com.github.Despical</groupId>
@@ -39,7 +39,7 @@ dependencies {
 ```
 
 ## Basic Command Parameters
-This section outlines the essential parameters you can use to define commands within the Command Framework<br>
+This section outlines the essential parameters you can use to define commands within the Command Framework.<br>
 Each parameter allows for customization of command behavior and usage.
 
 | Parameter         | Return Type  | Optional    |   Description                                 |
