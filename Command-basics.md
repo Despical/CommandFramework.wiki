@@ -22,7 +22,7 @@ To add this project as a dependency, include the following in your `pom.xml`:
 <dependency>
     <groupId>com.github.Despical</groupId>
     <artifactId>CommandFramework</artifactId>
-    <version>1.5.1</version>
+    <version>1.5.13</version>
 </dependency>
 ```
 
@@ -34,7 +34,7 @@ repositories {
 ```
 ```gradle
 dependencies {
-    implementation 'com.github.Despical:CommandFramework:1.5.1';
+    implementation 'com.github.Despical:CommandFramework:1.5.13';
 }
 ```
 
@@ -45,6 +45,7 @@ Each parameter allows for customization of command behavior and usage.
 | Parameter         | Return Type  | Optional    |   Description                                 |
 | :-------:         | :---------:  | :---------: |  :-----------------------------------------   |
 | name              | String       | FALSE       |  Name of the command                          |
+| fallbackPrefix    | String       | TRUE        |  A prefix which is prepended to the command with a ':' one or more times to make the command unique. |
 | permission        | String       | TRUE        |  Permission required to execute the command   |
 | aliases           | String Array | TRUE        |  Alternative names for the command            |
 | desc              | String       | TRUE        |  Brief description of the command                   |
