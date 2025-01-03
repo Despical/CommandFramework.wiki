@@ -14,19 +14,20 @@ This type of cooldowns are automatically handled by the Command Framework. To cr
 
 ```java
 public class Main extends JavaPlugin {
-   
-   @Override
-   public void onEnable() {
-      CommandFramework commandFramework = new CommandFramework(this);
-      commandFramework.registerCommands(this);
-   }
 
-   @Command(name = "test")
-   @Cooldown(cooldown = 5)
-   public void testCommand(CommandArguments args) {
-      args.sendMessage("Test command executed successfully.");
-   }
+    @Override
+    public void onEnable() {
+        CommandFramework commandFramework = new CommandFramework(this);
+        commandFramework.registerCommands(this);
+    }
+
+    @Command(name = "test")
+    @Cooldown(cooldown = 5)
+    public void testCommand(CommandArguments args) {
+        args.sendMessage("Test command executed successfully.");
+    }
 }
+
 ```
 
 ### Cooldowns in a Method Body.
@@ -36,23 +37,23 @@ public class Main extends JavaPlugin {
 
 ```java
 public class Main extends JavaPlugin {
-   
-   @Override
-   public void onEnable() {
-      CommandFramework commandFramework = new CommandFramework(this);
-      commandFramework.registerCommands(this);
-      // To be able to call CommandArguments#hasCooldown method, this option must be enabled.
-      commandFramework.enableOption(Option.CUSTOM_COOLDOWN_CHECKER);
-   }
 
-   @Command(name = "test")
-   @Cooldown(cooldown = 5)
-   public void testCommand(CommandArguments args) {
-      args.checkCooldown();
-      // In the first try, the command sender see the message below.
-      // In the second try, if they haven't waited for 5 seconds, in this case, the code will be stopped right after
-      // args.checkCooldown() method invoked and the sender will receive a message that says they have to wait a little bit.
-      args.sendMessage("Test command executed successfully.");
-   }
+    @Override
+    public void onEnable() {
+        CommandFramework commandFramework = new CommandFramework(this);
+        commandFramework.registerCommands(this);
+        // To be able to call CommandArguments#hasCooldown method, this option must be enabled.
+        commandFramework.enableOption(Option.CUSTOM_COOLDOWN_CHECKER);
+    }
+
+    @Command(name = "test")
+    @Cooldown(cooldown = 5)
+    public void testCommand(CommandArguments args) {
+        args.checkCooldown();
+        // In the first try, the command sender see the message below.
+        // In the second try, if they haven't waited for 5 seconds, in this case, the code will be stopped right after
+        // args.checkCooldown() method invoked and the sender will receive a message that says they have to wait a little bit.
+        args.sendMessage("Test command executed successfully.");
+    }
 }
 ```
