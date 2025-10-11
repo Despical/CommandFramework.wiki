@@ -1,40 +1,28 @@
 ## Table of Contents
 
 - [Getting Started with Command Framework](#getting-started-with-command-framework)
-- [Adding Command Framework as a Dependency](#adding-command-framework-as-a-dependency)
+- [Adding Command Framework to Your Project](#adding-command-framework-to-your-project)
 - [Basic Command Parameters](#basic-command-parameters)
 
 ## Getting Started with Command Framework
-The project isn't in the Central Repository yet, so you'll need to specify a repository.<br>
 To add this project as a dependency, include the following in your `pom.xml`:
 
-### Adding Command Framework as a Dependency
+### Adding Command Framework to Your Project
 
 #### Maven Dependency
 
 ```xml
-<repository>
-    <id>jitpack.io</id>
-    <url>https://jitpack.io</url>
-</repository>
-```
-```xml
 <dependency>
-    <groupId>com.github.Despical</groupId>
-    <artifactId>CommandFramework</artifactId>
-    <version>1.5.13</version>
+    <groupId>com.github.despical</groupId>
+    <artifactId>command-framework</artifactId>
+    <version>1.5.3</version>
 </dependency>
 ```
 
 #### Gradle dependency
 ```gradle
-repositories {
-    maven { url 'https://jitpack.io' }
-}
-```
-```gradle
 dependencies {
-    implementation 'com.github.Despical:CommandFramework:1.5.13';
+    implementation 'com.github.despical:command-framework:1.5.3'
 }
 ```
 
