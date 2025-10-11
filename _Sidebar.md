@@ -5,11 +5,11 @@
   * [Creating Custom Parameters](https://github.com/Despical/CommandFramework/wiki/Custom-Parameters)
   * [Cooldowns](https://github.com/Despical/CommandFramework/wiki/Cooldowns)
   * [Examples](https://github.com/Despical/CommandFramework/wiki/Command-examples)
-  * [Resource Page](https://www.spigotmc.org/resources/command-framework-1-7-1-20-4.89933/)
+  * [Resource Page](https://spigotmc.org/resources/89933)
 ## Support
   * [Issue Tracker](https://github.com/Despical/CommandFramework/issues/new/choose)
-  * [Spigot Discussion](https://www.spigotmc.org/threads/command-framework-1-7-1-20-4.494383/)
+  * [Spigot Discussion](https://spigotmc.org/threads/494383)
 ## Documents
-  * [Java Docs](https://javadoc.jitpack.io/com/github/Despical/CommandFramework/latest/javadoc/)
+  * [Javadocs](https://despical.github.io/CommandFramework)
 ## FAQ
   * [Relocate Command Framework](https://github.com/Despical/CommandFramework/wiki/How-to-relocate%3F)
