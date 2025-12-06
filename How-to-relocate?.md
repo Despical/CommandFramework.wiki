@@ -23,7 +23,7 @@ You should need to relocate CommandFramework to avoid conflicts with other plugi
          <configuration>
             <relocations>
                <relocation>
-                  <pattern>me.despical.commandframework</pattern>
+                  <pattern>dev.despical.commandframework</pattern>
                   <shadedPattern>your.package.here</shadedPattern>
                </relocation>
             </relocations>
@@ -36,13 +36,13 @@ You should need to relocate CommandFramework to avoid conflicts with other plugi
 #### Gradle
 ```kts
 plugins {
-    id 'com.github.johnrengelman.shadow' version '7.1.2'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
 }
 
 shadowJar {
-    relocate 'me.despical.commandframework', 'your.package.here'
+    relocate 'dev.despical.commandframework', 'your.package.here'
 }
 ```
 
 ### Alternative Way
-Add `-Dcommandframework.suppressrelocation=true` to your command line. This should only be used for testing purposes and not for production.
+Add `-Dcommandframework.suppress.relocation=true` to your command line. This should only be used for testing purposes and not for production.
