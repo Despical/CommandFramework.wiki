@@ -15,14 +15,14 @@ To add this project as a dependency, include the following in your `pom.xml`:
 <dependency>
     <groupId>dev.despical</groupId>
     <artifactId>command-framework</artifactId>
-    <version>1.5.5</version>
+    <version>1.5.6</version>
 </dependency>
 ```
 
 #### Gradle dependency
 ```gradle
 dependencies {
-    implementation 'dev.despical:command-framework:1.5.5'
+    implementation 'dev.despical:command-framework:1.5.6'
 }
 ```
 
