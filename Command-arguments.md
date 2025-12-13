@@ -1,3 +1,8 @@
+> [!IMPORTANT]  
+> The Wiki has been moved! You can now find it here: https://docs.despical.dev/command-framework/
+>
+> This particulare page can be found here: https://docs.despical.dev/command-framework/command-arguments/
+
 ## Table of contents
 
 - [Command Argument Basics](#command-argument-basics)
