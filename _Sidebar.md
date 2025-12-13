@@ -8,10 +8,9 @@
   * [Resource Page](https://spigotmc.org/resources/89933)
 ## Support
   * [Issue Tracker](https://github.com/Despical/CommandFramework/issues/new/choose)
-  * [Spigot Discussion](https://spigotmc.org/threads/494383)
+  * [Spigot Discussion](https://spigotmc.org/threads/494383/page-100)
 ## Documents
   * [Javadocs](https://despical.github.io/CommandFramework)
-  * [Official Documentation](https://docs.despical.dev/command-framework/)
 
 ## FAQ
   * [Relocate Command Framework](https://github.com/Despical/CommandFramework/wiki/How-to-relocate%3F)
