@@ -1,3 +1,6 @@
+> [!IMPORTANT]  
+> The Wiki has been moved! You can now find it here: https://docs.despical.dev/command-framework/
+
 ## Overview
 Command Framework is a lightweight, annotation-based command system designed to simplify command handling in your Minecraft plugins. It works similarly to Bukkit's event system, eliminating the need to add commands to your plugin.yml while still allowing you to configure essential command features directly in your code.
 
